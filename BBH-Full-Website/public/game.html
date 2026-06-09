@@ -1,0 +1,19 @@
+
+<!DOCTYPE html><html><body style='background:black;color:white;text-align:center'>
+<h1>Dodge The Nuggets</h1>
+<canvas id='c' width='500' height='500'></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+let p=220,s=0,r=[];
+document.onkeydown=e=>{if(e.key==='ArrowLeft')p-=20;if(e.key==='ArrowRight')p+=20;}
+setInterval(()=>r.push({x:Math.random()*480,y:0}),700);
+function loop(){
+x.fillStyle='black';x.fillRect(0,0,500,500);
+x.fillStyle='blue';x.fillRect(p,460,40,40);
+x.fillStyle='brown';
+r.forEach(a=>{a.y+=4;x.fillRect(a.x,a.y,20,20);
+if(a.y>460&&Math.abs(a.x-p)<30){alert('Score '+s);location.reload();}});
+s++;x.fillStyle='white';x.fillText('Score '+s,10,20);
+requestAnimationFrame(loop);}
+loop();
+</script></body></html>
